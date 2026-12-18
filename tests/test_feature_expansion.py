@@ -6,12 +6,12 @@ import pytest
 from app.frontend.services.feature_expansion_service import (
     FeatureExpansionDataProvider, FeatureExpansionReportError,
 )
-from src.data.load_data import load_customer_churn_data
 from src.features.bank_feature_contract import EXCLUDED_FEATURES, EXPANDED_FEATURES
 from src.pipelines.feature_expansion_pipeline import create_expanded_pipeline, prepare_bank_data
 from src.pipelines.inference_pipeline import InferencePipeline
 from src.models.readiness import fairness_report, paired_stratified_bootstrap
 from app.services.shadow_service import ShadowPredictionService
+from tests.ci_test_data import make_ci_dataset
 
 
 def test_expanded_contract_excludes_identifiers_target_and_complaint():
@@ -20,7 +20,7 @@ def test_expanded_contract_excludes_identifiers_target_and_complaint():
 
 
 def test_expanded_pipeline_handles_unknown_categories():
-    data = prepare_bank_data(load_customer_churn_data()).head(200)
+    data = prepare_bank_data(make_ci_dataset()).head(200)
     pipeline = create_expanded_pipeline(EXPANDED_FEATURES)
     pipeline.fit(data[list(EXPANDED_FEATURES)], data["Exited"])
     sample = data.loc[[data.index[0]], list(EXPANDED_FEATURES)].copy()

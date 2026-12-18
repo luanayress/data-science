@@ -151,5 +151,8 @@ models/v1_backup/
 *.tmp
 artifacts/
 
+# DVC local remote
+.dvc-storage/
+
 # Local Graphify knowledge graph and session memory
 graphify-out/

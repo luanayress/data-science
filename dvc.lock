@@ -1,0 +1,59 @@
+schema: '2.0'
+stages:
+  train_churn:
+    cmd: .venv\Scripts\python.exe scripts/train_churn.py
+    deps:
+    - path: configs/training.yaml
+      hash: md5
+      md5: 30080b5b193062365f184cdf2229445e
+      size: 285
+    - path: data/raw/Customer-Churn-Records.csv
+      hash: md5
+      md5: e37acb179fefe4cac8a33e280a12f62c
+      size: 837415
+    - path: scripts/train_churn.py
+      hash: md5
+      md5: 3c9e93c5bbc994e0e9368c5445354be7
+      size: 464
+    - path: src/data/load_data.py
+      hash: md5
+      md5: 5166e8c20d2c8df8ce054e69b9e6e6de
+      size: 2261
+    - path: src/features/build_features.py
+      hash: md5
+      md5: f2c146f009f477d0e2706e8066f2cc09
+      size: 2024
+    - path: src/features/feature_contract.py
+      hash: md5
+      md5: 6902034ade1eb3b7cb7450143d2f3dcd
+      size: 855
+    - path: src/pipelines/training_pipeline.py
+      hash: md5
+      md5: 1cc2f5780fd08e0f18738cb0f05427cb
+      size: 4350
+    params:
+      configs/training.yaml:
+        model:
+          type: GradientBoostingClassifier
+          params:
+            n_estimators: 100
+            learning_rate: 0.1
+            max_depth: 5
+            min_samples_split: 5
+            min_samples_leaf: 2
+        prediction:
+          threshold: 0.5
+          high_confidence_threshold: 0.8
+        training:
+          version: v2
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: models/v2/metadata.json
+      hash: md5
+      md5: c7c26d479654cc17ab12a1cf3490ffce
+      size: 984
+    - path: models/v2/pipeline.joblib
+      hash: md5
+      md5: f42c2c73c65a229f669f6c11d1d4d0ce
+      size: 529330
