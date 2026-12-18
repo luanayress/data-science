@@ -1,0 +1,19 @@
+stages:
+  train_churn:
+    cmd: .venv\Scripts\python.exe scripts/train_churn.py
+    deps:
+      - scripts/train_churn.py
+      - src/pipelines/training_pipeline.py
+      - src/data/load_data.py
+      - src/features/build_features.py
+      - src/features/feature_contract.py
+      - data/raw/Customer-Churn-Records.csv
+      - configs/training.yaml
+    params:
+      - configs/training.yaml:
+        - training
+        - model
+        - prediction
+    outs:
+      - models/v2/pipeline.joblib
+      - models/v2/metadata.json

@@ -1,0 +1,17 @@
+[project]
+name = "data-science"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "basedosdados>=1.6.11",
+    "ipykernel>=6.29.5",
+    "psycopg[binary]>=3.1,<4",
+    "sqlalchemy>=2.0,<3",
+]
+
+[dependency-groups]
+dev = [
+    "dvc==3.33.4",
+]
