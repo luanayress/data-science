@@ -16,6 +16,10 @@ jobs:
           pip install -r requirements.txt
           # Install dev dependencies used in CI gates.
           pip install pytest httpx pydantic fastapi ruff
+      - name: Prepare synthetic CI dataset and v2 model
+        run: |
+          python -m tests.ci_test_data
+          python scripts/train_churn.py
       - name: Lint (critical rules)
         run: |
           ruff check . --select E9,F63,F7,F82
